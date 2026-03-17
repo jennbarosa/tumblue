@@ -1,0 +1,4 @@
+atproto
+pytumblr2
+Pillow
+requests

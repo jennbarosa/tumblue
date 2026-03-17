@@ -1,0 +1,34 @@
+# tumblue configuration
+# Copy this file to config.toml and fill in your credentials.
+
+# Path to the SQLite state database (tracks crossposted posts).
+# Supports ~ for home directory.
+state_db = "~/.local/share/tumblue/state.db"
+
+# Each [[mapping]] defines one crosspost direction between accounts.
+# You can have multiple mappings for different account pairs or directions.
+
+[[mapping]]
+direction = "bsky_to_tumblr"
+
+# Bluesky source account (the account to crosspost FROM)
+bsky_handle = "yourhandle.bsky.social"
+
+# Bluesky login credentials (your own account, used for API access)
+# If omitted, falls back to bsky_handle/bsky_app_password
+bsky_login_handle = "youraccount.bsky.social"
+bsky_login_password = "xxxx-xxxx-xxxx-xxxx"
+
+# Tumblr account (OAuth 1.0a credentials)
+# Get these from https://api.tumblr.com/console
+tumblr_blog = "yourblogname"
+tumblr_consumer_key = ""
+tumblr_consumer_secret = ""
+tumblr_oauth_token = ""
+tumblr_oauth_secret = ""
+
+# Optional: extra tags to add on top of the source post's tags
+tags = ["crosspost"]
+
+# Optional: post to Tumblr as draft instead of publishing immediately
+tumblr_draft = false
