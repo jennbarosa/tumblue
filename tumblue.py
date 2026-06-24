@@ -142,6 +142,11 @@ def extract_bsky_images(post) -> list[dict]:
         for img in embed.media.images:
             images.append({"url": img.fullsize, "alt": getattr(img, "alt", "") or ""})
 
+    # gallery/embed
+    if hasattr(embed, "items"):
+        for img in embed.items:
+            images.append({"url": img.fullsize, "alt": getattr(img, "alt", "") or ""})
+
     return images
 
 
